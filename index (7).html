@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shikho PDF (सीखो PDF) — क्लाउड PDF लाइब्रेरी एवं डाउनलोड पोर्टल</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --theme-hero-start: #1e1b4b;
+            --theme-hero-mid: #3730a3;
+            --theme-hero-end: #0284c7;
+            --theme-accent: #4f46e5;
+            --theme-accent-hover: #4338ca;
+            --theme-accent-light: #eef2ff;
+            --theme-accent-text: #4338ca;
+            --theme-accent-border: #c7d2fe;
+        }
+        body[data-theme="emerald"] {
+            --theme-hero-start: #064e3b;
+            --theme-hero-mid: #047857;
+            --theme-hero-end: #0d9488;
+            --theme-accent: #059669;
+            --theme-accent-hover: #047857;
+            --theme-accent-light: #ecfdf5;
+            --theme-accent-text: #047857;
+            --theme-accent-border: #a7f3d0;
+        }
+        body[data-theme="sunset"] {
+            --theme-hero-start: #7c2d12;
+            --theme-hero-mid: #c2410c;
+            --theme-hero-end: #d97706;
+            --theme-accent: #ea580c;
+            --theme-accent-hover: #c2410c;
+            --theme-accent-light: #fff7ed;
+            --theme-accent-text: #c2410c;
+            --theme-accent-border: #fed7aa;
+        }
+        body[data-theme="royal"] {
+            --theme-hero-start: #581c87;
+            --theme-hero-mid: #7e22ce;
+            --theme-hero-end: #be185d;
+            --theme-accent: #9333ea;
+            --theme-accent-hover: #7e22ce;
+            --theme-accent-light: #faf5ff;
+            --theme-accent-text: #7e22ce;
+            --theme-accent-border: #e9d5ff;
+        }
+        body[data-theme="crimson"] {
+            --theme-hero-start: #881337;
+            --theme-hero-mid: #be123c;
+            --theme-hero-end: #e11d48;
+            --theme-accent: #e11d48;
+            --theme-accent-hover: #be123c;
+            --theme-accent-light: #fff1f2;
+            --theme-accent-text: #be123c;
+            --theme-accent-border: #fecdd3;
+        }
+        body[data-theme="dark"] {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            --theme-hero-start: #020617;
+            --theme-hero-mid: #1e293b;
+            --theme-hero-end: #0f172a;
+            --theme-accent: #0ea5e9;
+            --theme-accent-hover: #0284c7;
+            --theme-accent-light: #1e293b;
+            --theme-accent-text: #38bdf8;
+            --theme-accent-border: #334155;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            perspective: 1200px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--theme-hero-start) 0%, var(--theme-hero-mid) 55%, var(--theme-hero-end) 100%);
+        }
+        .theme-btn-primary {
+            background-color: var(--theme-accent) !important;
+            color: #ffffff !important;
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.28), 0 10px 18px rgba(79, 70, 229, 0.25);
+            transform: translateY(0);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+        }
+        .theme-btn-primary:hover {
+            background-color: var(--theme-accent-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.32), 0 14px 22px rgba(79, 70, 229, 0.32);
+        }
+        .theme-btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.28);
+        }
+        .theme-badge {
+            background-color: var(--theme-accent-light) !important;
+            color: var(--theme-accent-text) !important;
+            border-color: var(--theme-accent-border) !important;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .theme-text {
+            color: var(--theme-accent) !important;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 4px rgba(15, 23, 42, 0.16);
+        }
+
+        .text-3d {
+            text-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.75),
+                0 2px 0 rgba(148, 163, 184, 0.45),
+                0 4px 8px rgba(15, 23, 42, 0.18);
+        }
+        .text-3d-light {
+            text-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.25),
+                0 3px 0 rgba(0, 0, 0, 0.35),
+                0 6px 14px rgba(0, 0, 0, 0.42);
+        }
+        .icon-3d,
+        .symbol-3d {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.28));
+            transform: translateZ(0);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .icon-3d:hover,
+        .symbol-3d:hover {
+            transform: translateY(-2px) scale(1.06);
+            filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.35));
+        }
+
+        .shikho-3d-logo-box {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow:
+                0 4px 0 #cbd5e1,
+                0 10px 18px rgba(15, 23, 42, 0.18),
+                inset 0 2px 3px rgba(255, 255, 255, 0.95);
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .shikho-3d-logo-box:hover {
+            transform: translateY(-2px) rotateX(6deg) rotateY(-6deg);
+            box-shadow:
+                0 6px 0 #94a3b8,
+                0 14px 24px rgba(15, 23, 42, 0.24),
+                inset 0 2px 4px rgba(255, 255, 255, 1);
+        }
+        .shikho-3d-hex {
+            filter: drop-shadow(0 3px 3px rgba(236, 72, 153, 0.28)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+        }
+        .shikho-3d-wordmark {
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            text-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.9),
+                0 2px 0 rgba(100, 116, 139, 0.35),
+                0 4px 6px rgba(15, 23, 42, 0.22);
+        }
+        .shikho-hero-badge-3d {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.92));
+            box-shadow:
+                0 6px 0 rgba(2, 6, 23, 0.45),
+                0 14px 24px rgba(0, 0, 0, 0.35),
+                inset 0 2px 0 rgba(255, 255, 255, 1);
+            transform: perspective(700px) rotateY(-6deg) rotateX(4deg);
+            transition: transform 0.25s ease;
+        }
+        .shikho-hero-badge-3d:hover {
+            transform: perspective(700px) rotateY(0deg) rotateX(0deg) translateY(-2px);
+        }
+
+        .card-3d {
+            box-shadow: 0 5px 0 rgba(148, 163, 184, 0.25), 0 12px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 rgba(148, 163, 184, 0.3), 0 18px 28px rgba(15, 23, 42, 0.13);
+        }
+
+        body[data-theme="dark"] header,
+        body[data-theme="dark"] footer,
+        body[data-theme="dark"] .bg-white {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body[data-theme="dark"] .shikho-3d-logo-box {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: #475569 !important;
+            box-shadow: 0 4px 0 #020617, 0 10px 18px rgba(0, 0, 0, 0.5) !important;
+        }
+        body[data-theme="dark"] .shikho-3d-wordmark {
+            color: #f8fafc !important;
+            text-shadow: 0 2px 0 #020617, 0 5px 10px rgba(0, 0, 0, 0.65) !important;
+        }
+        body[data-theme="dark"] .text-3d {
+            text-shadow: 0 2px 0 #020617, 0 5px 10px rgba(0, 0, 0, 0.6) !important;
+        }
+        body[data-theme="dark"] .glass-card {
+            background: rgba(30, 41, 59, 0.98) !important;
+            border-color: #334155 !important;
+        }
+        body[data-theme="dark"] .bg-slate-50,
+        body[data-theme="dark"] .bg-slate-100 {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+        body[data-theme="dark"] .text-slate-900,
+        body[data-theme="dark"] .text-slate-800,
+        body[data-theme="dark"] .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body[data-theme="dark"] .text-slate-600,
+        body[data-theme="dark"] .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body[data-theme="dark"] input,
+        body[data-theme="dark"] select,
+        body[data-theme="dark"] textarea {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+        }
+        .modal-show {
+            display: flex !important;
+        }
+        @keyframes liveTickerMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .live-ticker-track {
+            display: inline-block;
+            white-space: nowrap;
+            animation: liveTickerMove 16s linear infinite;
+        }
+        .live-ticker-wrapper:hover .live-ticker-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800" data-theme="indigo">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div id="brandLogoBtn" class="flex items-center gap-2.5 cursor-pointer select-none">
+                <div class="shikho-3d-logo-box px-2.5 py-1.5 rounded-2xl flex items-center gap-2 shrink-0">
+                    <svg class="w-8 h-8 shikho-3d-hex shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="hexGradNav" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="38%" stop-color="#ec4899"/>
+                                <stop offset="75%" stop-color="#8b5cf6"/>
+                                <stop offset="100%" stop-color="#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 7L54 19.5V44.5L32 57L10 44.5V19.5L32 7Z" stroke="rgba(15,23,42,0.18)" stroke-width="6.5" stroke-linejoin="round" transform="translate(0, 2)"/>
+                        <path d="M32 5L54 17.5V42.5L32 55L10 42.5V17.5L32 5Z" stroke="url(#hexGradNav)" stroke-width="6.5" stroke-linejoin="round" fill="rgba(236,72,153,0.05)"/>
+                        <path d="M21 26L30 37L46 19" stroke="#ec4899" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 25L30 36L46 18" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="shikho-3d-wordmark text-slate-800 font-extrabold flex flex-col">
+                        <span class="text-[11px] tracking-wider uppercase">SHIKHO</span>
+                        <span class="text-[17px] tracking-tight">PDF</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 text-3d">Shikho <span class="theme-text">PDF</span></span>
+                        <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider theme-badge px-2 py-0.5 rounded-md border text-3d">सीखो PDF • 3D</span>
+                    </div>
+                    <p id="syncModeBadge" class="text-[10px] text-slate-500 font-medium hidden md:block text-3d">Firebase Cloud + Google Drive Ready</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-2 py-1 shadow-sm">
+                    <span class="text-xs mr-1 symbol-3d">🌐</span>
+                    <select id="languageSelector" onchange="window.changeLanguage(this.value)" aria-label="Language"
+                        class="bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer text-3d">
+                        <option value="hi">हिंदी</option>
+                        <option value="en">English</option>
+                        <option value="mr">मराठी</option>
+                        <option value="bho">भोजपुरी</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1.5 shadow-sm" title="थीम कलर बदलें">
+                    <button type="button" onclick="window.setTheme('indigo')" data-theme-btn="indigo" class="theme-dot w-4 h-4 rounded-full bg-indigo-600 ring-2 ring-offset-1 ring-indigo-600 cursor-pointer transition symbol-3d" title="Indigo Blue"></button>
+                    <button type="button" onclick="window.setTheme('emerald')" data-theme-btn="emerald" class="theme-dot w-4 h-4 rounded-full bg-emerald-600 cursor-pointer transition symbol-3d" title="Emerald Green"></button>
+                    <button type="button" onclick="window.setTheme('sunset')" data-theme-btn="sunset" class="theme-dot w-4 h-4 rounded-full bg-orange-600 cursor-pointer transition symbol-3d" title="Saffron Orange"></button>
+                    <button type="button" onclick="window.setTheme('royal')" data-theme-btn="royal" class="theme-dot w-4 h-4 rounded-full bg-purple-600 cursor-pointer transition symbol-3d" title="Royal Purple"></button>
+                    <button type="button" onclick="window.setTheme('crimson')" data-theme-btn="crimson" class="theme-dot w-4 h-4 rounded-full bg-rose-600 cursor-pointer transition symbol-3d" title="Crimson Rose"></button>
+                    <button type="button" onclick="window.setTheme('dark')" data-theme-btn="dark" class="theme-dot w-4 h-4 rounded-full bg-slate-900 border border-slate-400 cursor-pointer transition symbol-3d" title="Dark Mode"></button>
+                </div>
+
+                <div id="userWelcomeBadge" onclick="window.openProfilePhotoModal()" title="अपना DP फोटो बदलें" class="hidden items-center gap-1.5 theme-badge pl-1.5 pr-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer transition">
+                    <img id="navUserAvatarImg" src="" alt="DP" class="hidden w-6 h-6 rounded-full object-cover border border-white bg-white icon-3d">
+                    <span id="navUserAvatarFallback" class="w-6 h-6 rounded-full theme-btn-primary text-[11px] font-extrabold flex items-center justify-center">U</span>
+                    <span class="truncate max-w-[90px] sm:max-w-[130px] text-3d"><span id="navUserName">यूज़र</span></span>
+                    <span class="text-[9px] bg-white text-slate-800 px-1.5 py-0.5 rounded-full font-bold symbol-3d">DP</span>
+                </div>
+
+                <button id="btnAdminPanel" type="button" onclick="window.openAdminModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3 py-1.5 sm:py-2 rounded-xl text-xs transition flex items-center gap-1.5 shadow-md cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-amber-400 icon-3d" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <span data-i18n="admin_panel" class="text-3d-light">एडमिन पैनल</span>
+                </button>
+
+                <button id="btnLogout" type="button" onclick="window.logoutUser()" data-i18n="logout" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold px-2.5 py-1.5 sm:py-2 rounded-xl text-xs border border-rose-200 transition cursor-pointer text-3d">
+                    लॉगआउट
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden">
+        <div id="toastContent" class="px-5 py-3.5 rounded-xl shadow-2xl text-white font-semibold text-sm flex items-center gap-2.5 text-3d-light"></div>
+    </div>
+
+    <main class="flex-grow">
+        <section class="hero-gradient text-white py-9 sm:py-11 px-4 border-b border-black/20">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="shikho-hero-badge-3d px-3.5 py-2 rounded-2xl inline-flex items-center gap-2.5">
+                            <svg class="w-7 h-7 shikho-3d-hex shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="hexGradHero" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#f59e0b"/>
+                                        <stop offset="38%" stop-color="#ec4899"/>
+                                        <stop offset="75%" stop-color="#8b5cf6"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M32 6L54 18.5V43.5L32 56L10 43.5V18.5L32 6Z" stroke="url(#hexGradHero)" stroke-width="6.5" stroke-linejoin="round" fill="rgba(236,72,153,0.06)"/>
+                                <path d="M21 26L30 37L46 19" stroke="#ec4899" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="text-slate-800 font-extrabold leading-none shikho-3d-wordmark">
+                                <span class="text-[10px] block tracking-wider">SHIKHO</span>
+                                <span class="text-base block">PDF</span>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-widest text-amber-300 shadow-lg">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping symbol-3d"></span>
+                            <span class="text-3d-light">LIVE • 3D</span>
+                        </div>
+                    </div>
+
+                    <div class="live-ticker-wrapper overflow-hidden bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl py-4 px-3 shadow-2xl">
+                        <div class="live-ticker-track">
+                            <span id="liveBannerText" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-wide text-amber-300 text-3d-light">
+                                ✨ दीपचन्द प्रजापति के PDF घर में आप का स्वागत है | ✨ &nbsp;&nbsp;&nbsp;&nbsp; ✨ दीपचन्द प्रजापति के PDF घर में आप का स्वागत है | ✨
+                            </span>
+                        </div>
+                    </div>
+
+                    <p data-i18n="hero_subtitle" class="text-white/90 text-xs sm:text-sm leading-relaxed text-center lg:text-left text-3d-light">
+                        रजिस्ट्रेशन या लॉगिन करें और सभी श्रेणियों (आरती, कंप्यूटर बेसिक, शायरी, फोटो व नोट्स) की PDF तुरंत देखें या डाउनलोड करें।
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4">
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center shadow-xl card-3d">
+                        <div class="text-lg mb-1 symbol-3d">📚</div>
+                        <p id="statTotalPdfs" class="text-2xl sm:text-3xl font-extrabold text-white text-3d-light">0</p>
+                        <p data-i18n="stat_pdfs" class="text-[11px] sm:text-xs text-white/80 mt-1 font-medium text-3d-light">उपलब्ध PDFs</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center shadow-xl card-3d">
+                        <div class="text-lg mb-1 symbol-3d">👥</div>
+                        <p id="statTotalUsers" class="text-2xl sm:text-3xl font-extrabold text-sky-300 text-3d-light">0</p>
+                        <p data-i18n="stat_users" class="text-[11px] sm:text-xs text-white/80 mt-1 font-medium text-3d-light">रजिस्टर्ड यूज़र्स</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-center shadow-xl card-3d">
+                        <div class="text-lg mb-1 symbol-3d">⬇️</div>
+                        <p id="statTotalDownloads" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 text-3d-light">0</p>
+                        <p data-i18n="stat_downloads" class="text-[11px] sm:text-xs text-white/80 mt-1 font-medium text-3d-light">कुल डाउनलोड</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+            <section id="authSection" class="max-w-lg mx-auto">
+                <div class="glass-card rounded-3xl card-3d border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 px-6 pt-6 pb-4 border-b border-slate-200">
+                        <h2 data-i18n="auth_welcome" class="text-xl font-extrabold text-slate-900 text-center text-3d">Shikho PDF में आपका स्वागत है</h2>
+                        <p data-i18n="auth_sub" class="text-xs text-slate-500 text-center mt-1 text-3d">PDF डाउनलोड करने से पहले कृपया रजिस्ट्रेशन या लॉगिन पूरा करें</p>
+
+                        <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-xl mt-4">
+                            <button id="tabRegister" type="button" onclick="window.switchAuthTab('register')" data-i18n="tab_register" class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-white theme-text shadow-sm transition cursor-pointer">
+                                नया रजिस्ट्रेशन
+                            </button>
+                            <button id="tabLogin" type="button" onclick="window.switchAuthTab('login')" data-i18n="tab_login" class="py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-3d">
+                                लॉगिन करें
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="registerForm" onsubmit="window.handleRegister(event)" class="p-6 sm:p-7 space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-16 h-16 rounded-full theme-badge border-2 overflow-hidden flex items-center justify-center shrink-0 icon-3d">
+                                <img id="regAvatarPreview" src="" alt="DP Preview" class="hidden w-full h-full object-cover">
+                                <span id="regAvatarPlaceholder" class="text-xs font-extrabold text-center px-1 text-3d">DP फोटो</span>
+                            </div>
+                            <div class="flex-grow min-w-0">
+                                <label data-i18n="label_dp" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1 text-3d">प्रोफ़ाइल फोटो (DP) अपलोड करें</label>
+                                <input type="file" id="regPhotoInput" accept="image/*" onchange="window.handleRegPhotoChange(event)"
+                                    class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white hover:file:bg-slate-700 cursor-pointer">
+                                <p data-i18n="dp_hint" class="text-[11px] text-slate-400 mt-1 text-3d">वैकल्पिक — लॉगिन के बाद ऊपर DP पर दिखेगा</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_name">पूरा नाम (Name)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="text" id="regName" required placeholder="अपना पूरा नाम लिखें"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_mob">मोबाइल नंबर (Mob)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                                <input type="tel" id="regMob" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_state">राज्य (29 State)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                                <select id="regState" required
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                                    <option value="">State चुनें (Select State)</option>
+                                    <option value="Andhra Pradesh State">1. Andhra Pradesh State</option>
+                                    <option value="Arunachal Pradesh State">2. Arunachal Pradesh State</option>
+                                    <option value="Assam State">3. Assam State</option>
+                                    <option value="Bihar State">4. Bihar State</option>
+                                    <option value="Chhattisgarh State">5. Chhattisgarh State</option>
+                                    <option value="Goa State">6. Goa State</option>
+                                    <option value="Gujarat State">7. Gujarat State</option>
+                                    <option value="Haryana State">8. Haryana State</option>
+                                    <option value="Himachal Pradesh State">9. Himachal Pradesh State</option>
+                                    <option value="Jammu and Kashmir State">10. Jammu and Kashmir State</option>
+                                    <option value="Jharkhand State">11. Jharkhand State</option>
+                                    <option value="Karnataka State">12. Karnataka State</option>
+                                    <option value="Kerala State">13. Kerala State</option>
+                                    <option value="Madhya Pradesh State">14. Madhya Pradesh State</option>
+                                    <option value="Maharashtra State">15. Maharashtra State</option>
+                                    <option value="Manipur State">16. Manipur State</option>
+                                    <option value="Meghalaya State">17. Meghalaya State</option>
+                                    <option value="Mizoram State">18. Mizoram State</option>
+                                    <option value="Nagaland State">19. Nagaland State</option>
+                                    <option value="Odisha State">20. Odisha State</option>
+                                    <option value="Punjab State">21. Punjab State</option>
+                                    <option value="Rajasthan State">22. Rajasthan State</option>
+                                    <option value="Sikkim State">23. Sikkim State</option>
+                                    <option value="Tamil Nadu State">24. Tamil Nadu State</option>
+                                    <option value="Telangana State">25. Telangana State</option>
+                                    <option value="Tripura State">26. Tripura State</option>
+                                    <option value="Uttar Pradesh State">27. Uttar Pradesh State</option>
+                                    <option value="Uttarakhand State">28. Uttarakhand State</option>
+                                    <option value="West Bengal State">29. West Bengal State</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_gmail">जीमेल आईडी (Gmail)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="email" id="regGmail" required placeholder="yourname@gmail.com"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_pass">पासवर्ड बनाएं (Password)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="password" id="regPassword" required minlength="4" placeholder="कम से कम 4 अक्षर या अंक"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <button id="btnRegisterSubmit" type="submit" data-i18n="btn_register"
+                            class="w-full theme-btn-primary font-bold py-3 rounded-xl transition duration-200 text-sm cursor-pointer text-3d-light">
+                            रजिस्ट्रेशन पूरा करें और PDF देखें →
+                        </button>
+                    </form>
+
+                    <form id="loginForm" onsubmit="window.handleLogin(event)" class="hidden p-6 sm:p-7 space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d"><span data-i18n="label_login_id">मोबाइल नंबर या जीमेल</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="text" id="loginIdentifier" required placeholder="मोबाइल नंबर या Gmail दर्ज करें"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700 text-3d"><span data-i18n="label_pass_login">पासवर्ड (Password)</span> <span class="text-rose-500 symbol-3d">*</span></label>
+                                <button type="button" onclick="window.switchAuthTab('reset')" data-i18n="forgot_pass" class="text-xs font-bold theme-text hover:underline cursor-pointer">
+                                    पासवर्ड भूल गए? रीसेट करें
+                                </button>
+                            </div>
+                            <input type="password" id="loginPassword" required placeholder="अपना पासवर्ड दर्ज करें"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <button id="btnLoginSubmit" type="submit" data-i18n="btn_login"
+                            class="w-full theme-btn-primary font-bold py-3 rounded-xl transition duration-200 text-sm cursor-pointer text-3d-light">
+                            अकाउंट में लॉगिन करें
+                        </button>
+                    </form>
+
+                    <form id="resetPasswordForm" onsubmit="window.handleResetPassword(event)" class="hidden p-6 sm:p-7 space-y-4">
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 text-3d">
+                            अपना रजिस्टर्ड <b class="symbol-3d">मोबाइल नंबर</b> या <b class="symbol-3d">Gmail</b> दर्ज करें और नया पासवर्ड सेट करें।
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d">रजिस्टर्ड मोबाइल नंबर या Gmail <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="text" id="resetIdentifier" required placeholder="10 अंकों का मोबाइल या Gmail"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d">नया पासवर्ड (New Password) <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="password" id="resetNewPassword" required minlength="4" placeholder="कम से कम 4 अक्षर या अंक"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5 text-3d">नया पासवर्ड कन्फ़र्म करें <span class="text-rose-500 symbol-3d">*</span></label>
+                            <input type="password" id="resetConfirmPassword" required minlength="4" placeholder="वही पासवर्ड दोबारा लिखें"
+                                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        </div>
+
+                        <button id="btnResetSubmit" type="submit"
+                            class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-lg transition duration-200 text-sm cursor-pointer text-3d">
+                            नया पासवर्ड सेव करें
+                        </button>
+
+                        <button type="button" onclick="window.switchAuthTab('login')" class="w-full py-2 text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer text-3d">
+                            ← वापस लॉगिन पर जाएं
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="pdfLibrarySection" class="hidden space-y-6">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl card-3d border border-slate-200 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+                    <div class="flex flex-wrap items-center gap-2" id="categoryButtons">
+                        <button type="button" onclick="window.selectCategory('सभी')" data-cat="सभी" data-i18n="cat_all" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold theme-btn-primary transition cursor-pointer text-3d-light">सभी</button>
+                        <button type="button" onclick="window.selectCategory('आरती (Aarti)')" data-cat="आरती (Aarti)" data-i18n="cat_aarti" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">आरती</button>
+                        <button type="button" onclick="window.selectCategory('कंप्यूटर बेसिक (Computer Basic)')" data-cat="कंप्यूटर बेसिक (Computer Basic)" data-i18n="cat_comp" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">कंप्यूटर बेसिक</button>
+                        <button type="button" onclick="window.selectCategory('शायरी (Shayari)')" data-cat="शायरी (Shayari)" data-i18n="cat_shayari" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">शायरी</button>
+                        <button type="button" onclick="window.selectCategory('फोटो (Photo)')" data-cat="फोटो (Photo)" data-i18n="cat_photo" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">फोटो</button>
+                        <button type="button" onclick="window.selectCategory('सामान्य ज्ञान')" data-cat="सामान्य ज्ञान" data-i18n="cat_gk" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">सामान्य ज्ञान</button>
+                        <button type="button" onclick="window.selectCategory('बिज़नेस व करियर')" data-cat="बिज़नेस व करियर" data-i18n="cat_biz" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">बिज़नेस व करियर</button>
+                        <button type="button" onclick="window.selectCategory('स्टडी नोट्स')" data-cat="स्टडी नोट्स" data-i18n="cat_notes" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d">स्टडी नोट्स</button>
+                    </div>
+
+                    <div class="relative w-full lg:w-72 shrink-0">
+                        <input type="text" id="searchPdfInput" onkeyup="window.renderPdfList()" placeholder="PDF का नाम खोजें..."
+                            class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3 icon-3d" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="pdfGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <div id="emptyPdfMessage" class="hidden text-center py-14 bg-white rounded-3xl border border-dashed border-slate-300 card-3d">
+                    <p data-i18n="empty_pdf" class="text-slate-700 font-bold text-3d">इस श्रेणी में कोई PDF नहीं मिली</p>
+                    <p class="text-xs text-slate-400 mt-1 text-3d">अन्य श्रेणी चुनें या एडमिन पैनल से नई PDF जोड़ें।</p>
+                </div>
+            </section>
+
+            <section id="adminSection" class="hidden space-y-6">
+                <div class="bg-white border border-amber-200 p-4 sm:p-5 rounded-2xl card-3d flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 text-3d">Shikho PDF — एडमिन कंट्रोल पैनल</h2>
+                        <p class="text-xs text-slate-500 text-3d">Google Drive से 1 MB–100 MB+ PDF जोड़ें, फाइलें प्रबंधित करें और रजिस्टर्ड यूज़र्स व उनकी DP देखें/हटाएं</p>
+                    </div>
+                    <button id="btnBackFromAdmin" type="button" onclick="window.closeAdminSection()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer shadow-md text-3d-light">
+                        ← वापस पोर्टल पर जाएं
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl card-3d border border-slate-200 space-y-4">
+                            <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 text-3d">नई PDF जोड़ें (Google Drive / Link)</h3>
+
+                            <form id="uploadPdfForm" onsubmit="window.handlePdfUpload(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1 text-3d">PDF का शीर्षक (Title) <span class="text-rose-500 symbol-3d">*</span></label>
+                                    <input type="text" id="pdfTitle" required placeholder="जैसे: श्री गणेश आरती संग्रह"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1 text-3d">श्रेणी (Category)</label>
+                                    <select id="pdfCategory" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                        <option value="आरती (Aarti)">आरती (Aarti)</option>
+                                        <option value="कंप्यूटर बेसिक (Computer Basic)">कंप्यूटर बेसिक (Computer Basic)</option>
+                                        <option value="शायरी (Shayari)">शायरी (Shayari)</option>
+                                        <option value="फोटो (Photo)">फोटो (Photo)</option>
+                                        <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+                                        <option value="बिज़नेस व करियर">बिज़नेस व करियर</option>
+                                        <option value="स्टडी नोट्स">स्टडी नोट्स</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1 text-3d">Google Drive लिंक या डायरेक्ट PDF URL <span class="text-rose-500 symbol-3d">*</span></label>
+                                    <input type="url" id="pdfDriveUrl" required placeholder="https://drive.google.com/file/d/.../view"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                    <p class="text-[11px] text-slate-500 mt-1 text-3d">Drive में फ़ाइल का एक्सेस <b class="symbol-3d">Anyone with the link can view</b> रखें (1 MB से 100 MB+ तक काम करेगा)।</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1 text-3d">फ़ाइल का अनुमानित साइज़ (जैसे: 25 MB, 85 MB)</label>
+                                    <input type="text" id="pdfSizeLabel" placeholder="जैसे: 45 MB"
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1 text-3d">संक्षिप्त विवरण</label>
+                                    <textarea id="pdfDesc" rows="2" placeholder="इस PDF में क्या खास है..."
+                                        class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm"></textarea>
+                                </div>
+
+                                <button id="btnPublishPdf" type="submit"
+                                    class="w-full theme-btn-primary font-bold py-2.5 rounded-xl transition text-sm cursor-pointer text-3d-light">
+                                    PDF पब्लिश करें
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl card-3d border border-slate-200 space-y-3">
+                            <h4 class="text-sm font-bold text-slate-800 text-3d">एडमिन पासवर्ड बदलें</h4>
+                            <div class="flex gap-2">
+                                <input type="password" id="newAdminPinInput" placeholder="नया पासवर्ड दर्ज करें" maxlength="12"
+                                    class="flex-grow px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                                <button id="btnUpdatePin" type="button" onclick="window.updateAdminPin()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer shadow-md text-3d">
+                                    सेव करें
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl card-3d border border-slate-200">
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+                                <h3 class="text-base font-extrabold text-slate-900 text-3d">पब्लिश की गई PDF फाइलें (<span id="adminPdfCount" class="symbol-3d">0</span>)</h3>
+                            </div>
+                            <div id="adminPdfList" class="divide-y divide-slate-100 max-h-64 overflow-y-auto"></div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl card-3d border border-slate-200">
+                            <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-3 mb-4">
+                                <h3 class="text-base font-extrabold text-slate-900 text-3d">रजिस्टर्ड यूज़र्स की सूची (<span id="userCount" class="symbol-3d">0</span>)</h3>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="userSearchInput" onkeyup="window.renderAdminDashboard()" placeholder="नाम या मोबाइल खोजें..."
+                                        class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <button id="btnExportCsv" type="button" onclick="window.exportUsersCSV()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer shadow-md text-3d-light">
+                                        CSV डाउनलोड
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                            <th class="py-2.5 px-3 font-bold text-3d">DP व नाम</th>
+                                            <th class="py-2.5 px-3 font-bold text-3d">मोबाइल (Mob)</th>
+                                            <th class="py-2.5 px-3 font-bold text-3d">जीमेल (Gmail)</th>
+                                            <th class="py-2.5 px-3 font-bold text-3d">State</th>
+                                            <th class="py-2.5 px-3 font-bold text-3d">पासवर्ड</th>
+                                            <th class="py-2.5 px-3 font-bold text-right text-3d">कार्रवाई</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="registeredUsersTable" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="profilePhotoModal" class="fixed inset-0 bg-slate-950/65 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 card-3d border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-base font-extrabold text-slate-900 text-3d">प्रोफ़ाइल DP फोटो अपडेट करें</h3>
+                <button type="button" onclick="window.closeProfilePhotoModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm cursor-pointer symbol-3d">✕</button>
+            </div>
+
+            <div class="flex flex-col items-center gap-3 py-2">
+                <div class="w-24 h-24 rounded-full theme-badge border-4 overflow-hidden flex items-center justify-center shadow icon-3d">
+                    <img id="modalDpPreviewImg" src="" alt="DP" class="hidden w-full h-full object-cover">
+                    <span id="modalDpPreviewFallback" class="text-2xl font-extrabold text-3d">U</span>
+                </div>
+                <p id="modalDpUserName" class="text-sm font-bold text-slate-800 text-3d"></p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5 text-3d">नया फोटो चुनें (Gallery / Camera)</label>
+                <input type="file" id="updateDpFileInput" accept="image/*" onchange="window.handleUpdateDpFile(event)"
+                    class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white hover:file:bg-slate-700 cursor-pointer">
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button type="button" onclick="window.removeUserDp()" class="w-1/2 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl font-bold text-xs transition cursor-pointer shadow-sm text-3d">
+                    फोटो हटाएं
+                </button>
+                <button type="button" onclick="window.closeProfilePhotoModal()" class="w-1/2 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs transition cursor-pointer shadow-md text-3d-light">
+                    ठीक है
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pdfPreviewModal" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center z-50 p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col card-3d overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex justify-between items-center gap-3">
+                <div class="truncate">
+                    <h3 id="previewModalTitle" class="font-bold text-sm sm:text-base truncate text-3d-light">PDF झलक</h3>
+                    <p id="previewModalSub" class="text-[11px] text-slate-400 truncate text-3d-light"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="previewDownloadBtn" type="button" class="theme-btn-primary text-xs font-bold px-3.5 py-2 rounded-lg transition cursor-pointer text-3d-light">
+                        डाउनलोड / खोलें
+                    </button>
+                    <button id="btnClosePreview" type="button" onclick="window.closePreviewModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer shadow-md text-3d-light">
+                        बंद करें <span class="symbol-3d">✕</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-grow bg-slate-100 p-2 sm:p-4">
+                <iframe id="pdfPreviewFrame" class="w-full h-full rounded-xl bg-white border border-slate-200" title="PDF Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPinModal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 card-3d border border-slate-200 space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-2 font-extrabold text-lg icon-3d">🔐</div>
+                <h3 class="text-lg font-extrabold text-slate-900 text-3d">Shikho PDF एडमिन लॉगिन</h3>
+                <p class="text-xs text-slate-500 mt-1 text-3d">एडमिन पैनल खोलने के लिए एडमिन पासवर्ड दर्ज करें</p>
+            </div>
+            <input type="password" id="adminPinInput" onkeydown="if(event.key==='Enter'){event.preventDefault();window.verifyAdminPin();}" placeholder="एडमिन पासवर्ड दर्ज करें"
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 outline-none text-center text-lg font-bold tracking-widest">
+            <div class="flex gap-2.5 pt-1">
+                <button id="btnCancelAdminPin" type="button" onclick="window.closeAdminModal()" class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer shadow-sm text-3d">रद्द करें</button>
+                <button id="btnConfirmAdminPin" type="button" onclick="window.verifyAdminPin()" class="w-1/2 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl font-extrabold text-xs sm:text-sm transition shadow-md cursor-pointer text-3d">प्रवेश करें</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span class="font-bold text-slate-700 text-3d">दीपचन्द प्रजापति के PDF घर — Shikho PDF</span>
+            <span class="text-3d"><span class="symbol-3d">&copy;</span> 2026 Shikho PDF. सभी अधिकार सुरक्षित।</span>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const DEFAULT_ADMIN_PIN = '5405';
+
+            const translations = {
+                hi: {
+                    admin_panel: 'एडमिन पैनल',
+                    logout: 'लॉगआउट',
+                    banner_text: '✨ दीपचन्द प्रजापति के PDF घर में आप का स्वागत है | ✨',
+                    hero_subtitle: 'रजिस्ट्रेशन या लॉगिन करें और सभी श्रेणियों (आरती, कंप्यूटर बेसिक, शायरी, फोटो व नोट्स) की PDF तुरंत देखें या डाउनलोड करें।',
+                    stat_pdfs: 'उपलब्ध PDFs',
+                    stat_users: 'रजिस्टर्ड यूज़र्स',
+                    stat_downloads: 'कुल डाउनलोड',
+                    auth_welcome: 'Shikho PDF में आपका स्वागत है',
+                    auth_sub: 'PDF डाउनलोड करने से पहले कृपया रजिस्ट्रेशन या लॉगिन पूरा करें',
+                    tab_register: 'नया रजिस्ट्रेशन',
+                    tab_login: 'लॉगिन करें',
+                    label_dp: 'प्रोफ़ाइल फोटो (DP) अपलोड करें',
+                    dp_hint: 'वैकल्पिक — लॉगिन के बाद ऊपर DP पर दिखेगा',
+                    label_name: 'पूरा नाम (Name)',
+                    label_mob: 'मोबाइल नंबर (Mob)',
+                    label_state: 'राज्य (29 State)',
+                    label_gmail: 'जीमेल आईडी (Gmail)',
+                    label_pass: 'पासवर्ड बनाएं (Password)',
+                    btn_register: 'रजिस्ट्रेशन पूरा करें और PDF देखें →',
+                    label_login_id: 'मोबाइल नंबर या जीमेल',
+                    label_pass_login: 'पासवर्ड (Password)',
+                    forgot_pass: 'पासवर्ड भूल गए? रीसेट करें',
+                    btn_login: 'अकाउंट में लॉगिन करें',
+                    cat_all: 'सभी',
+                    cat_aarti: 'आरती',
+                    cat_comp: 'कंप्यूटर बेसिक',
+                    cat_shayari: 'शायरी',
+                    cat_photo: 'फोटो',
+                    cat_gk: 'सामान्य ज्ञान',
+                    cat_biz: 'बिज़नेस व करियर',
+                    cat_notes: 'स्टडी नोट्स',
+                    search_placeholder: 'PDF का नाम खोजें...',
+                    btn_preview: 'झलक देखें',
+                    btn_download: 'डाउनलोड करें',
+                    empty_pdf: 'इस श्रेणी में कोई PDF नहीं मिली'
+                },
+                en: {
+                    admin_panel: 'Admin Panel',
+                    logout: 'Logout',
+                    banner_text: '✨ Welcome to Deepchand Prajapati’s PDF House | ✨',
+                    hero_subtitle: 'Register or login to preview and download PDFs across Aarti, Computer Basic, Shayari, Photo & Study Notes.',
+                    stat_pdfs: 'Available PDFs',
+                    stat_users: 'Registered Users',
+                    stat_downloads: 'Total Downloads',
+                    auth_welcome: 'Welcome to Shikho PDF',
+                    auth_sub: 'Please complete registration or login before downloading PDFs',
+                    tab_register: 'New Registration',
+                    tab_login: 'Login',
+                    label_dp: 'Upload Profile Photo (DP)',
+                    dp_hint: 'Optional — Appears on top bar after login',
+                    label_name: 'Full Name',
+                    label_mob: 'Mobile Number (Mob)',
+                    label_state: 'All 29 State',
+                    label_gmail: 'Gmail ID',
+                    label_pass: 'Create Password',
+                    btn_register: 'Complete Registration & View PDFs →',
+                    label_login_id: 'Mobile Number or Gmail',
+                    label_pass_login: 'Password',
+                    forgot_pass: 'Forgot Password? Reset',
+                    btn_login: 'Login to Account',
+                    cat_all: 'All',
+                    cat_aarti: 'Aarti',
+                    cat_comp: 'Computer Basic',
+                    cat_shayari: 'Shayari',
+                    cat_photo: 'Photo',
+                    cat_gk: 'General Knowledge',
+                    cat_biz: 'Business & Career',
+                    cat_notes: 'Study Notes',
+                    search_placeholder: 'Search PDF title...',
+                    btn_preview: 'Preview',
+                    btn_download: 'Download',
+                    empty_pdf: 'No PDF found in this category'
+                },
+                mr: {
+                    admin_panel: 'ॲडमिन पॅनेल',
+                    logout: 'लॉगआउट',
+                    banner_text: '✨ दीपचंद प्रजापती यांच्या PDF घरात आपले स्वागत आहे | ✨',
+                    hero_subtitle: 'नोंदणी किंवा लॉगिन करा आणि आरती, कॉम्प्युटर बेसिक, शायरी, फोटो व नोट्सच्या PDF लगेच पहा किंवा डाउनलोड करा.',
+                    stat_pdfs: 'उपलब्ध PDFs',
+                    stat_users: 'नोंदणीकृत युजर्स',
+                    stat_downloads: 'एकूण डाउनलोड्स',
+                    auth_welcome: 'Shikho PDF मध्ये आपले स्वागत आहे',
+                    auth_sub: 'PDF डाउनलोड करण्यापूर्वी कृपया नोंदणी किंवा लॉगिन पूर्ण करा',
+                    tab_register: 'नवीन नोंदणी',
+                    tab_login: 'लॉगिन करा',
+                    label_dp: 'प्रोफाईल फोटो (DP) अपलोड करा',
+                    dp_hint: 'ऐच्छिक — लॉगिन केल्यानंतर वर DP वर दिसेल',
+                    label_name: 'पूर्ण नाव (Name)',
+                    label_mob: 'मोबाईल नंबर (Mob)',
+                    label_state: 'राज्य (29 State)',
+                    label_gmail: 'जीमेल आयडी (Gmail)',
+                    label_pass: 'पासवर्ड तयार करा',
+                    btn_register: 'नोंदणी पूर्ण करा आणि PDF पहा →',
+                    label_login_id: 'मोबाईल नंबर किंवा जीमेल',
+                    label_pass_login: 'पासवर्ड (Password)',
+                    forgot_pass: 'पासवर्ड विसरलात? रीसेट करा',
+                    btn_login: 'अकाउंटमध्ये लॉगिन करा',
+                    cat_all: 'सर्व',
+                    cat_aarti: 'आरती',
+                    cat_comp: 'कॉम्प्युटर बेसिक',
+                    cat_shayari: 'शायरी',
+                    cat_photo: 'फोटो',
+                    cat_gk: 'सामान्य ज्ञान',
+                    cat_biz: 'बिझनेस व करिअर',
+                    cat_notes: 'स्टडी नोट्स',
+                    search_placeholder: 'PDF चे नाव शोधा...',
+                    btn_preview: 'झलक पहा',
+                    btn_download: 'डाउनलोड करा',
+                    empty_pdf: 'या श्रेणीमध्ये कोणतीही PDF सापडली नाही'
+                },
+                bho: {
+                    admin_panel: 'एडमिन पैनल',
+                    logout: 'लॉगआउट',
+                    banner_text: '✨ दीपचन्द प्रजापति के PDF घर में राउर स्वागत बा | ✨',
+                    hero_subtitle: 'रजिस्ट्रेशन भा लॉगिन करीं आ आरती, कंप्यूटर बेसिक, शायरी, फोटो आ नोट्स के PDF तुरंत देखीं भा डाउनलोड करीं।',
+                    stat_pdfs: 'उपलब्ध PDFs',
+                    stat_users: 'रजिस्टर्ड लोग',
+                    stat_downloads: 'कुल डाउनलोड',
+                    auth_welcome: 'Shikho PDF में राउर स्वागत बा',
+                    auth_sub: 'PDF डाउनलोड करे से पहिले कृपया रजिस्ट्रेशन भा लॉगिन पूरा करीं',
+                    tab_register: 'नया रजिस्ट्रेशन',
+                    tab_login: 'लॉगिन करीं',
+                    label_dp: 'प्रोफ़ाइल फोटो (DP) अपलोड करीं',
+                    dp_hint: 'वैकल्पिक — लॉगिन के बाद ऊपर DP पर लउकी',
+                    label_name: 'पूरा नाम (Name)',
+                    label_mob: 'मोबाइल नंबर (Mob)',
+                    label_state: 'राज्य (29 State)',
+                    label_gmail: 'जीमेल आईडी (Gmail)',
+                    label_pass: 'पासवर्ड बनाईं (Password)',
+                    btn_register: 'रजिस्ट्रेशन पूरा करीं आ PDF देखीं →',
+                    label_login_id: 'मोबाइल नंबर भा जीमेल',
+                    label_pass_login: 'पासवर्ड (Password)',
+                    forgot_pass: 'पासवर्ड भुला गइनी? रीसेट करीं',
+                    btn_login: 'अकाउंट में लॉगिन करीं',
+                    cat_all: 'सभे',
+                    cat_aarti: 'आरती',
+                    cat_comp: 'कंप्यूटर बेसिक',
+                    cat_shayari: 'शायरी',
+                    cat_photo: 'फोटो',
+                    cat_gk: 'सामान्य ज्ञान',
+                    cat_biz: 'बिज़नेस आ करियर',
+                    cat_notes: 'स्टडी नोट्स',
+                    search_placeholder: 'PDF के नाम खोजीं...',
+                    btn_preview: 'झलक देखीं',
+                    btn_download: 'डाउनलोड करीं',
+                    empty_pdf: 'एह श्रेणी में कवनो PDF ना मिलल'
+                }
+            };
+
+            const defaultPdfs = [
+                {
+                    id: 'shikho-sample-aarti',
+                    title: 'संपूर्ण दैनिक आरती संग्रह (हिंदी PDF)',
+                    category: 'आरती (Aarti)',
+                    description: 'गणेश जी, लक्ष्मी जी, हनुमान जी और शिव जी की प्रमुख आरतियाँ।',
+                    driveUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                    size: '5 MB',
+                    date: '01 दिसम्बर 2026',
+                    downloads: 0
+                },
+                {
+                    id: 'shikho-sample-computer',
+                    title: 'कंप्यूटर बेसिक (Computer Basic) संपूर्ण नोट्स',
+                    category: 'कंप्यूटर बेसिक (Computer Basic)',
+                    description: 'MS Word, Excel, PowerPoint, शॉर्टकट कीज़ और इंटरनेट की आसान गाइड।',
+                    driveUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                    size: '18 MB',
+                    date: '01 दिसम्बर 2026',
+                    downloads: 0
+                },
+                {
+                    id: 'shikho-sample-shayari',
+                    title: 'दिल को छू लेने वाली हिंदी शायरी संग्रह',
+                    category: 'शायरी (Shayari)',
+                    description: 'मोटिवेशनल, दोस्ती और खूबसूरत शायरी का विशेष संकलन।',
+                    driveUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                    size: '8 MB',
+                    date: '01 दिसम्बर 2026',
+                    downloads: 0
+                }
+            ];
+
+            const memoryStorage = {};
+            function readStorage(key, fallback) {
+                try {
+                    const raw = window.localStorage.getItem(key);
+                    return raw !== null ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return memoryStorage[key] !== undefined ? JSON.parse(memoryStorage[key]) : fallback;
+                }
+            }
+            function writeStorage(key, value) {
+                const serialized = JSON.stringify(value);
+                memoryStorage[key] = serialized;
+                try {
+                    window.localStorage.setItem(key, serialized);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+            function removeStorage(key) {
+                delete memoryStorage[key];
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {}
+            }
+
+            let users = readStorage('shikho_users', []);
+            let pdfs = readStorage('shikho_pdfs', defaultPdfs);
+            let currentUser = readStorage('shikho_current_user', null);
+            let currentLang = readStorage('shikho_lang', 'hi');
+            let currentTheme = readStorage('shikho_theme', 'indigo');
+            let storedPin = readStorage('shikho_admin_pin', null);
+            if (!storedPin || String(storedPin) === '1234') {
+                storedPin = DEFAULT_ADMIN_PIN;
+                writeStorage('shikho_admin_pin', storedPin);
+            }
+            let adminPin = String(storedPin);
+            let activeCategory = 'सभी';
+            let pendingRegPhotoData = '';
+
+            window.__shikhoState = {
+                get users() { return users; },
+                set users(v) { users = v; },
+                get pdfs() { return pdfs; },
+                set pdfs(v) { pdfs = v; },
+                get currentUser() { return currentUser; },
+                set currentUser(v) { currentUser = v; },
+                get adminPin() { return adminPin; },
+                set adminPin(v) { adminPin = v; },
+                writeStorage,
+                removeStorage,
+                defaultPdfs
+            };
+
+            function setTheme(themeName) {
+                currentTheme = themeName || 'indigo';
+                document.body.setAttribute('data-theme', currentTheme);
+                writeStorage('shikho_theme', currentTheme);
+                document.querySelectorAll('.theme-dot').forEach(btn => {
+                    if (btn.dataset.themeBtn === currentTheme) {
+                        btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-700', 'scale-110');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-700', 'scale-110');
+                    }
+                });
+            }
+            window.setTheme = setTheme;
+
+            function changeLanguage(lang) {
+                currentLang = translations[lang] ? lang : 'hi';
+                writeStorage('shikho_lang', currentLang);
+                const selector = document.getElementById('languageSelector');
+                if (selector) selector.value = currentLang;
+
+                const dict = translations[currentLang];
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                const bannerEl = document.getElementById('liveBannerText');
+                if (bannerEl && dict.banner_text) {
+                    bannerEl.innerHTML = `${dict.banner_text} &nbsp;&nbsp;&nbsp;&nbsp; ${dict.banner_text}`;
+                }
+
+                const searchInp = document.getElementById('searchPdfInput');
+                if (searchInp && dict.search_placeholder) {
+                    searchInp.placeholder = dict.search_placeholder;
+                }
+
+                if (currentUser) {
+                    renderPdfList();
+                }
+            }
+            window.changeLanguage = changeLanguage;
+
+            function compressImageToDataUrl(file, callback) {
+                if (!file) {
+                    callback('');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const maxSide = 180;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h) {
+                            if (w > maxSide) {
+                                h = Math.round((h * maxSide) / w);
+                                w = maxSide;
+                            }
+                        } else {
+                            if (h > maxSide) {
+                                w = Math.round((w * maxSide) / h);
+                                h = maxSide;
+                            }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        callback(canvas.toDataURL('image/jpeg', 0.78));
+                    };
+                    img.onerror = function() {
+                        callback('');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function handleRegPhotoChange(e) {
+                const file = e.target.files && e.target.files[0];
+                const previewImg = document.getElementById('regAvatarPreview');
+                const placeholder = document.getElementById('regAvatarPlaceholder');
+                if (!file) {
+                    pendingRegPhotoData = '';
+                    previewImg.classList.add('hidden');
+                    placeholder.classList.remove('hidden');
+                    return;
+                }
+                compressImageToDataUrl(file, function(dataUrl) {
+                    pendingRegPhotoData = dataUrl;
+                    if (dataUrl) {
+                        previewImg.src = dataUrl;
+                        previewImg.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                    }
+                });
+            }
+            window.handleRegPhotoChange = handleRegPhotoChange;
+
+            function renderUserDpBadge() {
+                if (!currentUser) return;
+                const navName = document.getElementById('navUserName');
+                const avatarImg = document.getElementById('navUserAvatarImg');
+                const avatarFallback = document.getElementById('navUserAvatarFallback');
+                if (navName) navName.textContent = currentUser.name;
+
+                if (currentUser.photo) {
+                    avatarImg.src = currentUser.photo;
+                    avatarImg.classList.remove('hidden');
+                    avatarFallback.classList.add('hidden');
+                } else {
+                    avatarImg.src = '';
+                    avatarImg.classList.add('hidden');
+                    avatarFallback.classList.remove('hidden');
+                    avatarFallback.textContent = (currentUser.name || 'U').charAt(0).toUpperCase();
+                }
+            }
+
+            function openProfilePhotoModal() {
+                if (!currentUser) return;
+                const modal = document.getElementById('profilePhotoModal');
+                const img = document.getElementById('modalDpPreviewImg');
+                const fb = document.getElementById('modalDpPreviewFallback');
+                const nameEl = document.getElementById('modalDpUserName');
+                const fileInp = document.getElementById('updateDpFileInput');
+                if (fileInp) fileInp.value = '';
+                if (nameEl) nameEl.textContent = currentUser.name;
+
+                if (currentUser.photo) {
+                    img.src = currentUser.photo;
+                    img.classList.remove('hidden');
+                    fb.classList.add('hidden');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    fb.classList.remove('hidden');
+                    fb.textContent = (currentUser.name || 'U').charAt(0).toUpperCase();
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('modal-show');
+            }
+            window.openProfilePhotoModal = openProfilePhotoModal;
+
+            function closeProfilePhotoModal() {
+                const modal = document.getElementById('profilePhotoModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('modal-show');
+            }
+            window.closeProfilePhotoModal = closeProfilePhotoModal;
+
+            function handleUpdateDpFile(e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !currentUser) return;
+                compressImageToDataUrl(file, function(dataUrl) {
+                    if (!dataUrl) {
+                        showToast('फोटो पढ़ने में समस्या आई, दूसरा फोटो चुनें।', 'error');
+                        return;
+                    }
+                    currentUser.photo = dataUrl;
+                    const idx = users.findIndex(u => u.id === currentUser.id);
+                    if (idx !== -1) {
+                        users[idx].photo = dataUrl;
+                    }
+                    writeStorage('shikho_users', users);
+                    writeStorage('shikho_current_user', currentUser);
+                    renderUserDpBadge();
+                    openProfilePhotoModal();
+                    showToast('आपका DP फोटो अपडेट हो गया!');
+                    if (window.cloudSaveUser) {
+                        window.cloudSaveUser(currentUser);
+                    }
+                });
+            }
+            window.handleUpdateDpFile = handleUpdateDpFile;
+
+            function removeUserDp() {
+                if (!currentUser) return;
+                currentUser.photo = '';
+                const idx = users.findIndex(u => u.id === currentUser.id);
+                if (idx !== -1) {
+                    users[idx].photo = '';
+                }
+                writeStorage('shikho_users', users);
+                writeStorage('shikho_current_user', currentUser);
+                renderUserDpBadge();
+                openProfilePhotoModal();
+                showToast('DP फोटो हटा दिया गया है।');
+                if (window.cloudSaveUser) {
+                    window.cloudSaveUser(currentUser);
+                }
+            }
+            window.removeUserDp = removeUserDp;
+
+            function extractGoogleDriveId(url) {
+                if (!url) return null;
+                const matchD = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (matchD && matchD[1]) return matchD[1];
+                const matchId = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                if (matchId && matchId[1]) return matchId[1];
+                return null;
+            }
+
+            function getPreviewUrl(url) {
+                const fileId = extractGoogleDriveId(url);
+                if (fileId) {
+                    return `https://drive.google.com/file/d/${fileId}/preview`;
+                }
+                return url;
+            }
+
+            function getDownloadUrl(url) {
+                const fileId = extractGoogleDriveId(url);
+                if (fileId) {
+                    return `https://drive.google.com/uc?export=download&id=${fileId}`;
+                }
+                return url;
+            }
+
+            function showToast(message, type = 'success') {
+                const toastBox = document.getElementById('toastBox');
+                const toastContent = document.getElementById('toastContent');
+                if (!toastBox || !toastContent) return;
+                toastContent.textContent = message;
+                toastContent.className = `px-5 py-3.5 rounded-xl shadow-2xl text-white font-semibold text-sm flex items-center gap-2 text-3d-light ${
+                    type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
+                }`;
+                toastBox.classList.remove('hidden');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    toastBox.classList.add('hidden');
+                }, 3500);
+            }
+            window.showToast = showToast;
+
+            function refreshStats() {
+                const totalDownloads = pdfs.reduce((acc, item) => acc + (Number(item.downloads) || 0), 0);
+                const elPdfs = document.getElementById('statTotalPdfs');
+                const elUsers = document.getElementById('statTotalUsers');
+                const elDown = document.getElementById('statTotalDownloads');
+                if (elPdfs) elPdfs.textContent = pdfs.length;
+                if (elUsers) elUsers.textContent = users.length;
+                if (elDown) elDown.textContent = totalDownloads;
+            }
+            window.refreshStats = refreshStats;
+
+            function updateUI() {
+                refreshStats();
+                const authSection = document.getElementById('authSection');
+                const pdfLibrarySection = document.getElementById('pdfLibrarySection');
+                const adminSection = document.getElementById('adminSection');
+                const userWelcomeBadge = document.getElementById('userWelcomeBadge');
+                const btnLogout = document.getElementById('btnLogout');
+
+                if (adminSection) adminSection.classList.add('hidden');
+
+                if (currentUser) {
+                    if (authSection) authSection.classList.add('hidden');
+                    if (pdfLibrarySection) pdfLibrarySection.classList.remove('hidden');
+                    if (userWelcomeBadge) {
+                        userWelcomeBadge.classList.remove('hidden');
+                        userWelcomeBadge.classList.add('flex');
+                    }
+                    if (btnLogout) btnLogout.classList.remove('hidden');
+                    renderUserDpBadge();
+                    renderPdfList();
+                } else {
+                    if (authSection) authSection.classList.remove('hidden');
+                    if (pdfLibrarySection) pdfLibrarySection.classList.add('hidden');
+                    if (userWelcomeBadge) {
+                        userWelcomeBadge.classList.add('hidden');
+                        userWelcomeBadge.classList.remove('flex');
+                    }
+                    if (btnLogout) btnLogout.classList.add('hidden');
+                }
+            }
+            window.updateUI = updateUI;
+
+            function switchAuthTab(tab) {
+                const regForm = document.getElementById('registerForm');
+                const loginForm = document.getElementById('loginForm');
+                const resetForm = document.getElementById('resetPasswordForm');
+                const tabReg = document.getElementById('tabRegister');
+                const tabLogin = document.getElementById('tabLogin');
+
+                regForm.classList.add('hidden');
+                loginForm.classList.add('hidden');
+                resetForm.classList.add('hidden');
+
+                if (tab === 'register') {
+                    regForm.classList.remove('hidden');
+                    tabReg.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold bg-white theme-text shadow-sm transition cursor-pointer';
+                    tabLogin.className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-3d';
+                } else if (tab === 'login') {
+                    loginForm.classList.remove('hidden');
+                    tabLogin.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold bg-white theme-text shadow-sm transition cursor-pointer';
+                    tabReg.className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-3d';
+                } else if (tab === 'reset') {
+                    resetForm.classList.remove('hidden');
+                    tabLogin.className = 'py-2 rounded-lg text-xs sm:text-sm font-bold bg-white theme-text shadow-sm transition cursor-pointer';
+                    tabReg.className = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer text-3d';
+                }
+            }
+            window.switchAuthTab = switchAuthTab;
+
+            function handleRegister(e) {
+                e.preventDefault();
+                const name = document.getElementById('regName').value.trim();
+                const mob = document.getElementById('regMob').value.trim();
+                const gmail = document.getElementById('regGmail').value.trim().toLowerCase();
+                const state = document.getElementById('regState').value;
+                const password = document.getElementById('regPassword').value;
+
+                if (!name || !/^[0-9]{10}$/.test(mob) || !gmail || !state || password.length < 4) {
+                    showToast('कृपया सभी जानकारी सही तरीके से भरें।', 'error');
+                    return;
+                }
+
+                const exists = users.some(u => String(u.mob) === mob || String(u.gmail).toLowerCase() === gmail);
+                if (exists) {
+                    showToast('यह मोबाइल नंबर या Gmail पहले से रजिस्टर्ड है! कृपया लॉगिन करें।', 'error');
+                    switchAuthTab('login');
+                    return;
+                }
+
+                const userId = 'user-' + Date.now();
+                const newUser = {
+                    id: userId,
+                    name,
+                    mob,
+                    gmail,
+                    state,
+                    password,
+                    photo: pendingRegPhotoData || '',
+                    registeredAt: new Date().toLocaleDateString('hi-IN')
+                };
+
+                users.push(newUser);
+                writeStorage('shikho_users', users);
+                currentUser = newUser;
+                writeStorage('shikho_current_user', currentUser);
+
+                pendingRegPhotoData = '';
+                document.getElementById('regAvatarPreview').classList.add('hidden');
+                document.getElementById('regAvatarPlaceholder').classList.remove('hidden');
+                document.getElementById('registerForm').reset();
+                showToast('दीपचन्द प्रजापति के PDF घर में आपका स्वागत है!');
+                updateUI();
+
+                if (window.cloudSaveUser) {
+                    window.cloudSaveUser(newUser);
+                }
+            }
+            window.handleRegister = handleRegister;
+
+            function handleLogin(e) {
+                e.preventDefault();
+                const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+                const password = document.getElementById('loginPassword').value;
+
+                const user = users.find(u =>
+                    (String(u.mob).toLowerCase() === identifier || String(u.gmail).toLowerCase() === identifier) &&
+                    String(u.password) === password
+                );
+
+                if (user) {
+                    currentUser = user;
+                    writeStorage('shikho_current_user', currentUser);
+                    document.getElementById('loginForm').reset();
+                    showToast(`स्वागत है, ${user.name}!`);
+                    updateUI();
+                } else {
+                    showToast('गलत मोबाइल/जीमेल या पासवर्ड! यदि अकाउंट नहीं है तो नया रजिस्ट्रेशन करें या पासवर्ड रीसेट करें।', 'error');
+                }
+            }
+            window.handleLogin = handleLogin;
+
+            function handleResetPassword(e) {
+                e.preventDefault();
+                const identifier = document.getElementById('resetIdentifier').value.trim().toLowerCase();
+                const newPassword = document.getElementById('resetNewPassword').value;
+                const confirmPassword = document.getElementById('resetConfirmPassword').value;
+
+                if (!identifier || newPassword.length < 4) {
+                    showToast('कृपया सही मोबाइल/जीमेल और कम से कम 4 अक्षर का नया पासवर्ड लिखें।', 'error');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    showToast('दोनों नए पासवर्ड मेल नहीं खा रहे हैं।', 'error');
+                    return;
+                }
+
+                const user = users.find(u =>
+                    String(u.mob).toLowerCase() === identifier || String(u.gmail).toLowerCase() === identifier
+                );
+
+                if (!user) {
+                    showToast('इस मोबाइल नंबर या Gmail से कोई रजिस्टर्ड यूज़र नहीं मिला।', 'error');
+                    return;
+                }
+
+                user.password = newPassword;
+                writeStorage('shikho_users', users);
+                document.getElementById('resetPasswordForm').reset();
+                document.getElementById('loginIdentifier').value = identifier;
+                document.getElementById('loginPassword').value = '';
+                showToast(`${user.name} का नया पासवर्ड अपडेट हो गया! अब नए पासवर्ड से लॉगिन करें।`);
+                switchAuthTab('login');
+
+                if (window.cloudSaveUser) {
+                    window.cloudSaveUser(user);
+                }
+            }
+            window.handleResetPassword = handleResetPassword;
+
+            function logoutUser() {
+                currentUser = null;
+                removeStorage('shikho_current_user');
+                showToast('आप लॉगआउट हो गए हैं।');
+                updateUI();
+            }
+            window.logoutUser = logoutUser;
+
+            function selectCategory(cat) {
+                activeCategory = cat;
+                document.querySelectorAll('.cat-btn').forEach(btn => {
+                    if (btn.dataset.cat === cat) {
+                        btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold theme-btn-primary transition cursor-pointer text-3d-light';
+                    } else {
+                        btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer text-3d';
+                    }
+                });
+                renderPdfList();
+            }
+            window.selectCategory = selectCategory;
+
+            function renderPdfList() {
+                const grid = document.getElementById('pdfGrid');
+                const emptyMsg = document.getElementById('emptyPdfMessage');
+                const searchQuery = (document.getElementById('searchPdfInput')?.value || '').toLowerCase();
+                const dict = translations[currentLang] || translations.hi;
+
+                const filteredPdfs = pdfs.filter(pdf => {
+                    const matchesCat = activeCategory === 'सभी' || (pdf.category || 'सामान्य ज्ञान') === activeCategory;
+                    const matchesSearch = (pdf.title || '').toLowerCase().includes(searchQuery) ||
+                        (pdf.description && pdf.description.toLowerCase().includes(searchQuery));
+                    return matchesCat && matchesSearch;
+                });
+
+                grid.innerHTML = '';
+                if (filteredPdfs.length === 0) {
+                    emptyMsg.classList.remove('hidden');
+                    return;
+                } else {
+                    emptyMsg.classList.add('hidden');
+                }
+
+                filteredPdfs.forEach(pdf => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl card-3d border border-slate-200 p-5 flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-[11px] font-bold theme-badge px-3 py-1 rounded-full border text-3d">${pdf.category || 'स्टडी नोट्स'}</span>
+                                <span class="text-xs font-semibold text-slate-500 text-3d">${pdf.size || 'PDF'} <span class="symbol-3d">•</span> ${pdf.downloads || 0}</span>
+                            </div>
+                            <div class="flex items-start gap-3 mb-2.5">
+                                <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-extrabold text-xs border border-rose-200 icon-3d">📄 PDF</div>
+                                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug text-3d">${pdf.title}</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 mb-5 leading-relaxed line-clamp-2 text-3d">${pdf.description || 'यह PDF Google Drive क्लाउड पर उपलब्ध है।'}</p>
+                        </div>
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <button type="button" onclick="window.previewPdf('${pdf.id}')" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold py-2.5 rounded-xl transition cursor-pointer shadow-sm text-3d">
+                                <span class="symbol-3d mr-1">👁️</span>${dict.btn_preview}
+                            </button>
+                            <button type="button" onclick="window.downloadPdf('${pdf.id}')" class="w-1/2 theme-btn-primary text-xs sm:text-sm font-bold py-2.5 rounded-xl transition cursor-pointer text-3d-light">
+                                <span class="symbol-3d mr-1">⬇️</span>${dict.btn_download}
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+            window.renderPdfList = renderPdfList;
+
+            function previewPdf(id) {
+                const pdf = pdfs.find(p => p.id === id);
+                if (!pdf || !pdf.driveUrl) return;
+                document.getElementById('previewModalTitle').textContent = pdf.title;
+                document.getElementById('previewModalSub').textContent = `${pdf.category || 'PDF'} • ${pdf.size || 'Google Drive'}`;
+                document.getElementById('pdfPreviewFrame').src = getPreviewUrl(pdf.driveUrl);
+                document.getElementById('previewDownloadBtn').onclick = () => downloadPdf(pdf.id);
+
+                const modal = document.getElementById('pdfPreviewModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('modal-show');
+            }
+            window.previewPdf = previewPdf;
+
+            function closePreviewModal() {
+                const modal = document.getElementById('pdfPreviewModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('modal-show');
+                document.getElementById('pdfPreviewFrame').src = '';
+            }
+            window.closePreviewModal = closePreviewModal;
+
+            function downloadPdf(id) {
+                const pdf = pdfs.find(p => p.id === id);
+                if (!pdf || !pdf.driveUrl) return;
+
+                const dlUrl = getDownloadUrl(pdf.driveUrl);
+                window.open(dlUrl, '_blank', 'noopener,noreferrer');
+
+                pdf.downloads = (Number(pdf.downloads) || 0) + 1;
+                writeStorage('shikho_pdfs', pdfs);
+                refreshStats();
+                renderPdfList();
+                showToast(`"${pdf.title}" डाउनलोड/ओपन हो रही है...`);
+
+                if (window.cloudUpdateDownloads) {
+                    window.cloudUpdateDownloads(pdf.id, pdf.downloads);
+                }
+            }
+            window.downloadPdf = downloadPdf;
+
+            function openAdminModal() {
+                const pinInput = document.getElementById('adminPinInput');
+                const modal = document.getElementById('adminPinModal');
+                if (pinInput) pinInput.value = '';
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('modal-show');
+                }
+                setTimeout(() => {
+                    if (pinInput) pinInput.focus();
+                }, 50);
+            }
+            window.openAdminModal = openAdminModal;
+
+            function closeAdminModal() {
+                const modal = document.getElementById('adminPinModal');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('modal-show');
+                }
+            }
+            window.closeAdminModal = closeAdminModal;
+
+            function verifyAdminPin() {
+                const pinInput = document.getElementById('adminPinInput');
+                const pin = (pinInput ? pinInput.value : '').trim();
+                if (pin === String(adminPin)) {
+                    closeAdminModal();
+                    document.getElementById('authSection').classList.add('hidden');
+                    document.getElementById('pdfLibrarySection').classList.add('hidden');
+                    document.getElementById('adminSection').classList.remove('hidden');
+                    renderAdminDashboard();
+                    showToast('एडमिन पैनल खुल गया है।');
+                } else {
+                    showToast('गलत पासवर्ड! कृपया सही एडमिन पासवर्ड दर्ज करें।', 'error');
+                }
+            }
+            window.verifyAdminPin = verifyAdminPin;
+
+            function updateAdminPin() {
+                const nextPin = document.getElementById('newAdminPinInput').value.trim();
+                if (nextPin.length < 4) {
+                    showToast('कृपया कम से कम 4 अंकों का नया पासवर्ड दर्ज करें।', 'error');
+                    return;
+                }
+                adminPin = nextPin;
+                writeStorage('shikho_admin_pin', adminPin);
+                document.getElementById('newAdminPinInput').value = '';
+                showToast('नया एडमिन पासवर्ड सेव हो गया!');
+                if (window.cloudSavePin) {
+                    window.cloudSavePin(adminPin);
+                }
+            }
+            window.updateAdminPin = updateAdminPin;
+
+            function closeAdminSection() {
+                updateUI();
+            }
+            window.closeAdminSection = closeAdminSection;
+
+            function handlePdfUpload(e) {
+                e.preventDefault();
+                const title = document.getElementById('pdfTitle').value.trim();
+                const category = document.getElementById('pdfCategory').value;
+                const driveUrl = document.getElementById('pdfDriveUrl').value.trim();
+                const sizeLabel = document.getElementById('pdfSizeLabel').value.trim() || 'Drive PDF';
+                const description = document.getElementById('pdfDesc').value.trim();
+
+                if (!title || !driveUrl) {
+                    showToast('कृपया PDF शीर्षक और Google Drive लिंक भरें।', 'error');
+                    return;
+                }
+
+                const pdfId = 'shikho-pdf-' + Date.now();
+                const newPdf = {
+                    id: pdfId,
+                    title,
+                    category,
+                    driveUrl,
+                    size: sizeLabel,
+                    description,
+                    date: new Date().toLocaleDateString('hi-IN'),
+                    downloads: 0
+                };
+
+                pdfs.unshift(newPdf);
+                writeStorage('shikho_pdfs', pdfs);
+                document.getElementById('uploadPdfForm').reset();
+                refreshStats();
+                renderAdminDashboard();
+                showToast('नई Google Drive PDF पब्लिश हो गई!');
+
+                if (window.cloudSavePdf) {
+                    window.cloudSavePdf(newPdf);
+                }
+            }
+            window.handlePdfUpload = handlePdfUpload;
+
+            function deletePdf(id) {
+                pdfs = pdfs.filter(p => p.id !== id);
+                writeStorage('shikho_pdfs', pdfs);
+                refreshStats();
+                showToast('PDF हटा दी गई है।');
+                renderAdminDashboard();
+                if (window.cloudDeletePdf) {
+                    window.cloudDeletePdf(id);
+                }
+            }
+            window.deletePdf = deletePdf;
+
+            function deleteUser(userId) {
+                const target = users.find(u => u.id === userId);
+                users = users.filter(u => u.id !== userId);
+                writeStorage('shikho_users', users);
+
+                if (currentUser && currentUser.id === userId) {
+                    currentUser = null;
+                    removeStorage('shikho_current_user');
+                }
+
+                refreshStats();
+                renderAdminDashboard();
+                showToast(target ? `"${target.name}" यूज़र हटा दिया गया है।` : 'यूज़र हटा दिया गया है।');
+
+                if (window.cloudDeleteUser) {
+                    window.cloudDeleteUser(userId);
+                }
+            }
+            window.deleteUser = deleteUser;
+
+            function renderAdminDashboard() {
+                const adminPdfList = document.getElementById('adminPdfList');
+                document.getElementById('adminPdfCount').textContent = pdfs.length;
+                adminPdfList.innerHTML = '';
+
+                if (pdfs.length === 0) {
+                    adminPdfList.innerHTML = '<p class="text-sm text-slate-400 py-3 text-3d">कोई PDF नहीं जोड़ी गई है।</p>';
+                } else {
+                    pdfs.forEach(pdf => {
+                        const item = document.createElement('div');
+                        item.className = 'py-3 flex justify-between items-center gap-3';
+                        item.innerHTML = `
+                            <div class="min-w-0">
+                                <p class="font-bold text-slate-800 text-sm truncate text-3d">${pdf.title}</p>
+                                <p class="text-xs text-slate-400 text-3d">${pdf.category || 'PDF'} <span class="symbol-3d">•</span> ${pdf.size || 'Drive'} <span class="symbol-3d">•</span> ${pdf.downloads || 0} डाउनलोड</p>
+                            </div>
+                            <button type="button" onclick="window.deletePdf('${pdf.id}')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-3 py-1.5 border border-rose-200 rounded-lg hover:bg-rose-50 shrink-0 transition cursor-pointer shadow-sm text-3d">
+                                <span class="symbol-3d mr-1">🗑️</span>हटाएं
+                            </button>
+                        `;
+                        adminPdfList.appendChild(item);
+                    });
+                }
+
+                const userQuery = (document.getElementById('userSearchInput')?.value || '').toLowerCase();
+                const filteredUsers = users.filter(u =>
+                    (u.name || '').toLowerCase().includes(userQuery) ||
+                    String(u.mob || '').includes(userQuery) ||
+                    (u.gmail || '').toLowerCase().includes(userQuery)
+                );
+
+                const usersTable = document.getElementById('registeredUsersTable');
+                document.getElementById('userCount').textContent = users.length;
+                usersTable.innerHTML = '';
+
+                if (filteredUsers.length === 0) {
+                    usersTable.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-400 text-3d">कोई रजिस्टर्ड यूज़र रिकॉर्ड नहीं मिला।</td></tr>';
+                } else {
+                    filteredUsers.forEach(u => {
+                        const avatarHtml = u.photo
+                            ? `<img src="${u.photo}" alt="DP" class="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0 icon-3d">`
+                            : `<span class="w-8 h-8 rounded-full theme-badge text-xs font-bold flex items-center justify-center shrink-0 icon-3d">${(u.name || 'U').charAt(0).toUpperCase()}</span>`;
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td class="py-2.5 px-3 font-bold text-slate-800 text-3d">
+                                <div class="flex items-center gap-2">
+                                    ${avatarHtml}
+                                    <span>${u.name}</span>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-3 text-slate-600 text-3d">${u.mob}</td>
+                            <td class="py-2.5 px-3 text-slate-600 text-3d">${u.gmail}</td>
+                            <td class="py-2.5 px-3 text-slate-600 text-3d">${u.state}</td>
+                            <td class="py-2.5 px-3 text-slate-500 font-mono text-xs text-3d">${u.password}</td>
+                            <td class="py-2.5 px-3 text-right">
+                                <button type="button" onclick="window.deleteUser('${u.id}')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2.5 py-1 border border-rose-200 rounded-lg hover:bg-rose-50 transition cursor-pointer shadow-sm text-3d">
+                                    डिलीट
+                                </button>
+                            </td>
+                        `;
+                        usersTable.appendChild(tr);
+                    });
+                }
+            }
+            window.renderAdminDashboard = renderAdminDashboard;
+
+            function exportUsersCSV() {
+                if (users.length === 0) {
+                    showToast('डाउनलोड करने के लिए कोई यूज़र डेटा नहीं है।', 'error');
+                    return;
+                }
+                let csv = 'Name,Mobile,Gmail,State,Password,RegisteredDate\n';
+                users.forEach(u => {
+                    csv += `"${u.name}","${u.mob}","${u.gmail}","${u.state}","${u.password}","${u.registeredAt}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Shikho_PDF_Users.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+            window.exportUsersCSV = exportUsersCSV;
+
+            document.getElementById('brandLogoBtn')?.addEventListener('click', updateUI);
+            writeStorage('shikho_pdfs', pdfs);
+            setTheme(currentTheme);
+            changeLanguage(currentLang);
+            refreshStats();
+            updateUI();
+        })();
+    </script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        (function() {
+            const firebaseConfig = {
+                apiKey: "AIzaSyAp2UbB_nReb4UviYKzuDxMOtUPESNgLDY",
+                authDomain: "shikho-pdf.firebaseapp.com",
+                projectId: "shikho-pdf",
+                storageBucket: "shikho-pdf.firebasestorage.app",
+                messagingSenderId: "237517296784",
+                appId: "1:237517296784:web:a35310e7b54c482d2c3415",
+                measurementId: "G-MJEQCJZYKF"
+            };
+
+            let db = null;
+            let cloudReady = false;
+
+            window.cloudSaveUser = async function(u) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_users').doc(u.id).set(u); } catch (e) {}
+            };
+            window.cloudDeleteUser = async function(id) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_users').doc(id).delete(); } catch (e) {}
+            };
+            window.cloudSavePdf = async function(p) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_pdfs').doc(p.id).set(p); } catch (e) {}
+            };
+            window.cloudDeletePdf = async function(id) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_pdfs').doc(id).delete(); } catch (e) {}
+            };
+            window.cloudUpdateDownloads = async function(id, downloads) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_pdfs').doc(id).set({ downloads }, { merge: true }); } catch (e) {}
+            };
+            window.cloudSavePin = async function(pin) {
+                if (!cloudReady || !db) return;
+                try { await db.collection('shikho_settings').doc('admin').set({ pin }, { merge: true }); } catch (e) {}
+            };
+
+            async function syncFromCloud() {
+                if (!cloudReady || !db || !window.__shikhoState) return;
+                const st = window.__shikhoState;
+                try {
+                    const usersSnap = await db.collection('shikho_users').get();
+                    const cloudUsers = [];
+                    usersSnap.forEach(doc => cloudUsers.push({ id: doc.id, ...doc.data() }));
+                    if (cloudUsers.length > 0) {
+                        st.users = cloudUsers;
+                        st.writeStorage('shikho_users', cloudUsers);
+                    }
+
+                    const pdfsSnap = await db.collection('shikho_pdfs').get();
+                    const cloudPdfs = [];
+                    pdfsSnap.forEach(doc => cloudPdfs.push({ id: doc.id, ...doc.data() }));
+                    if (cloudPdfs.length > 0) {
+                        st.pdfs = cloudPdfs;
+                        st.writeStorage('shikho_pdfs', cloudPdfs);
+                    }
+
+                    const pinDoc = await db.collection('shikho_settings').doc('admin').get();
+                    if (pinDoc.exists && pinDoc.data().pin && String(pinDoc.data().pin) !== '1234') {
+                        st.adminPin = String(pinDoc.data().pin);
+                        st.writeStorage('shikho_admin_pin', st.adminPin);
+                    } else {
+                        st.adminPin = '5405';
+                        st.writeStorage('shikho_admin_pin', '5405');
+                    }
+
+                    window.refreshStats();
+                    if (!document.getElementById('adminSection')?.classList.contains('hidden')) {
+                        window.renderAdminDashboard();
+                    } else if (st.currentUser) {
+                        window.renderPdfList();
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                if (window.firebase && firebaseConfig.apiKey) {
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp(firebaseConfig);
+                    }
+                    db = firebase.firestore();
+                    cloudReady = true;
+                    const badge = document.getElementById('syncModeBadge');
+                    if (badge) badge.textContent = 'Firestore + Google Drive सक्रिय';
+                    syncFromCloud();
+                }
+            } catch (e) {
+                cloudReady = false;
+            }
+        })();
+    </script>
+</body>
+</html>
